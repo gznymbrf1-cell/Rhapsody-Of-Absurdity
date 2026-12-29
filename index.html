@@ -1,66 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rhapsody Of Absurdity — Native C++ Small-File & 64-Bit Container Engine</title>
-<style>
-body { background: #0b0d10; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 48px 20px; }
-h1 { font-size: 2.1rem; margin-bottom: 0.3rem; color: #ffffff; letter-spacing: -0.5px; }
-.subtitle { color: #8b949e; font-size: 1.1rem; margin-bottom: 2rem; }
-.badge { display: inline-block; background: #161b22; border: 1px solid #30363d; color: #58a6ff; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1rem; }
-.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; margin-bottom: 24px; }
-h2 { font-size: 1.25rem; color: #ffffff; margin-top: 0; border-bottom: 1px solid #21262d; padding-bottom: 8px; }
-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
-th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #21262d; }
-th { color: #8b949e; font-weight: 600; }
-.pass { color: #3fb950; font-weight: bold; }
-ul { padding-left: 20px; color: #c9d1d9; }
-li { margin-bottom: 8px; }
-.footer { margin-top: 40px; font-size: 0.9rem; color: #8b949e; border-top: 1px solid #21262d; padding-top: 20px; }
-a { color: #58a6ff; text-decoration: none; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhapsody — Lossless Archival Engine</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a29; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem; line-height: 1.6; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .card { background: var(--card); padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; border: 1px solid #1e293b; }
+    h1, h2 { color: var(--accent); margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .stat { background: #0f172a; padding: 1rem; border-radius: 8px; text-align: center; }
+    .stat strong { display: block; font-size: 1.4rem; color: var(--accent); }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
 </head>
 <body>
-<div class="badge">NATIVE C++ // 64-BIT DETERMINISTIC CONTAINER ENGINE</div>
-<h1>Rhapsody Of Absurdity</h1>
-<p class="subtitle">High-density streaming archival and small-file container engine built to eliminate Windows filesystem bottlenecks, MAX_PATH limits, and packet fragmentation.</p>
-<div class="card">
-<h2>Verified Benchmarks</h2>
-<table>
-<tr><th>Benchmark Suite</th><th>Scale &amp; Payload</th><th>Container Output</th><th>Integrity Status</th></tr>
-<tr>
-<td><strong>Resurrection 01</strong><br>(Massive Tiny-File Tree)</td>
-<td>4,059,089 files / 929 dirs<br>1.328 GB payload (1.511 GB logical)</td>
-<td>585.27 MB (55.9% saved)<br>2m 54s pure unpack</td>
-<td class="pass">PASS (0 byte / mtime / mode errors)</td>
-</tr>
-<tr>
-<td><strong>64-Bit Tribunal</strong><br>(32-Bit Boundary Crossing)</td>
-<td>512 files × 10 MiB<br>5.00 GiB (5,368,709,120 bytes)</td>
-<td>4.69 GiB (5,040,229,154 bytes)<br>18,884,942 segments</td>
-<td class="pass">PASS (Logical &amp; Physical &gt; 4 GiB)</td>
-</tr>
-<tr>
-<td><strong>Bipolar Tribunal</strong><br>(Adversarial Edge Cases)</td>
-<td>50,000 records (0B, 1B, random, 25MB)<br>946.09 MB mixed entropy</td>
-<td>837.95 MB (11.43% saved)<br>2,111,818 segments</td>
-<td class="pass">PASS (946,094,462 / 946,094,462 B)</td>
-</tr>
-</table>
-</div>
-<div class="card">
-<h2>Core Architecture</h2>
-<ul>
-<li><strong>Zero-Dependency Native C++:</strong> Built for predictable, deterministic performance with full 64-bit (<code>uint64_t</code>) offsets and counters.</li>
-<li><strong>Low-Memory Streaming:</strong> Processes arbitrarily large directory trees in 64 KiB (<code>65,536-byte</code>) chunks without loading projects into RAM.</li>
-<li><strong>MTU-Bounded Segments:</strong> Every encoded segment is strictly bounded (&le; 482 bytes), preventing network packet fragmentation during sync.</li>
-<li><strong>Windows MAX_PATH Immune:</strong> Captures and restores millions of deeply nested files without legacy 260-character path failures.</li>
-</ul>
-</div>
-<div class="footer">
-<p><strong>Intellectual Property &amp; Acquisition Inquiries:</strong> Available for full IP acquisition or commercial licensing.<br>
-Contact: <a href="mailto:gznymbrf1@gmail.com">gznymbrf1@gmail.com</a></p>
-</div>
+  <main class="wrap">
+    <header class="card">
+      <h1>Rhapsody Engine</h1>
+      <p>Native C++ high-density archival container system engineered for rapid small-file recovery.</p>
+    </header>
+    <section class="grid">
+      <div class="stat"><strong>5.14M</strong>Files Restored</div>
+      <div class="stat"><strong>51m 07s</strong>Extraction Time</div>
+      <div class="stat"><strong>55.25%</strong>Size Reduction</div>
+      <div class="stat"><strong>100%</strong>Byte-Exact Integrity</div>
+    </section>
+    <section class="card">
+      <h2>Benchmark Highlights</h2>
+      <p>Evaluated against standard tools on a multi-million-file Windows workload:</p>
+      <ul>
+        <li><strong>Rhapsody:</strong> 595.78 MB archive | 51m 07s restore</li>
+        <li><strong>TAR + Zstd:</strong> 405.79 MB archive | 51m 04s restore</li>
+        <li><strong>ZIP / .7z:</strong> 1h 49m to 2h 06m restore times</li>
+      </ul>
+      <p>Contact: <a href="mailto:gznymbrf1@gmail.com">gznymbrf1@gmail.com</a></p>
+    </section>
+  </main>
 </body>
 </html>
